@@ -18,8 +18,10 @@ const PAGE_SIZE = 10
 
 const today = () => new Date().toLocaleDateString('sv-SE')
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
+
 async function fetchNews(params) {
-  const res = await fetch(`/search?${params.toString()}`)
+  const res = await fetch(`${API_BASE_URL}/search?${params.toString()}`)
   const data = await res.json()
 
   if (data.code !== 0) {
