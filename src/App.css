@@ -24,6 +24,8 @@
   align-items: center;
   gap: 8px;
   white-space: nowrap;
+  text-decoration: none;
+  color: inherit;
 }
 
 .brand-logo {
@@ -143,6 +145,12 @@
   font-weight: 600;
   color: #6b6f76;
   margin-right: 2px;
+}
+
+.collected-count {
+  font-size: 13px;
+  color: #6b6f76;
+  margin-left: 4px;
 }
 
 .filter-date {

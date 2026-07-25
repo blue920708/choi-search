@@ -160,6 +160,7 @@ function SearchPage() {
   const [recentLoading, setRecentLoading] = useState(false)
   const [recentError, setRecentError] = useState(null)
   const [recentOpen, setRecentOpen] = useState(true)
+  const [totalCollected, setTotalCollected] = useState(0)
 
   const [searchResults, setSearchResults] = useState([])
   const [searchTotal, setSearchTotal] = useState(0)
@@ -174,8 +175,9 @@ function SearchPage() {
       setRecentLoading(true)
       setRecentError(null)
       try {
-        const { results } = await fetchNews(new URLSearchParams({ sort: 'desc', size: '10' }))
+        const { results, total } = await fetchNews(new URLSearchParams({ sort: 'desc', size: '10' }))
         setRecentResults(results)
+        setTotalCollected(total)
       } catch (e) {
         setRecentError(e.message || '최근 뉴스를 불러오지 못했습니다.')
       } finally {
@@ -220,7 +222,6 @@ function SearchPage() {
 
   const onSubmit = (e) => {
     e.preventDefault()
-    if (!keyword.trim()) return
     setPage(1)
     runSearch({ page: 1 })
   }
@@ -240,10 +241,10 @@ function SearchPage() {
     <div className="app">
       <header className="masthead">
         <div className="masthead-inner">
-          <div className="brand">
+          <Link to="/" className="brand">
             <span className="brand-logo">📰</span>
             <span className="brand-name">뉴스</span>
-          </div>
+          </Link>
 
           <form className="search-bar" onSubmit={onSubmit}>
             <input
@@ -286,6 +287,9 @@ function SearchPage() {
             onChange={(e) => setDate(e.target.value)}
             className="filter-date"
           />
+          <span className="collected-count">
+            총 {totalCollected.toLocaleString()}개의 데이터가 수집되었습니다
+          </span>
         </div>
 
         {searched && (
