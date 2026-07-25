@@ -241,10 +241,10 @@ function SearchPage() {
     <div className="app">
       <header className="masthead">
         <div className="masthead-inner">
-          <Link to="/" className="brand">
+          <a href="/" className="brand">
             <span className="brand-logo">📰</span>
             <span className="brand-name">뉴스</span>
-          </Link>
+          </a>
 
           <form className="search-bar" onSubmit={onSubmit}>
             <input

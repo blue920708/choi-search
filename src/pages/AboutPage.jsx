@@ -30,10 +30,10 @@ function AboutPage() {
     <div className="app">
       <header className="masthead">
         <div className="masthead-inner">
-          <Link to="/" className="brand">
+          <a href="/" className="brand">
             <span className="brand-logo">📰</span>
             <span className="brand-name">뉴스</span>
-          </Link>
+          </a>
 
           <Link to="/" className="nav-link nav-link--back">
             ← 검색으로 돌아가기
