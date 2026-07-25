@@ -194,6 +194,7 @@ function SearchPage() {
 
   const runSearch = async (overrides = {}) => {
     const searchCategory = overrides.category ?? category
+    const searchDate = overrides.date ?? date
     const searchPage = overrides.page ?? page
 
     setSearchLoading(true)
@@ -203,9 +204,9 @@ function SearchPage() {
       const params = new URLSearchParams()
       if (keyword.trim()) params.set('keyword', keyword.trim())
       if (searchCategory !== '전체') params.set('category', searchCategory)
-      if (date) {
-        params.set('start_date', date)
-        params.set('end_date', date)
+      if (searchDate) {
+        params.set('start_date', searchDate)
+        params.set('end_date', searchDate)
       }
       params.set('size', String(PAGE_SIZE))
       params.set('page', String(searchPage))
@@ -234,6 +235,13 @@ function SearchPage() {
     setCategory(c)
     setPage(1)
     runSearch({ category: c, page: 1 })
+  }
+
+  const onDateChange = (e) => {
+    const nextDate = e.target.value
+    setDate(nextDate)
+    setPage(1)
+    runSearch({ date: nextDate, page: 1 })
   }
 
   const onPageChange = (nextPage) => {
@@ -288,7 +296,7 @@ function SearchPage() {
           <input
             type="date"
             value={date}
-            onChange={(e) => setDate(e.target.value)}
+            onChange={onDateChange}
             className="filter-date"
           />
           <span className="collected-count">
