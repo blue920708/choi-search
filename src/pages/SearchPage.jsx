@@ -188,6 +188,10 @@ function SearchPage() {
     loadRecent()
   }, [])
 
+  useEffect(() => {
+    runSearch({ page: 1 })
+  }, [])
+
   const runSearch = async (overrides = {}) => {
     const searchCategory = overrides.category ?? category
     const searchPage = overrides.page ?? page
