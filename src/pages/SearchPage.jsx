@@ -16,7 +16,8 @@ const CATEGORY_COLORS = {
 
 const PAGE_SIZE = 10
 
-const today = () => new Date().toLocaleDateString('sv-SE')
+const DEFAULT_DATE = '2026-07-28'
+const LAST_COLLECTED_DATE = '2026-07-28'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
 
@@ -154,7 +155,7 @@ function ResultSection({
 function SearchPage() {
   const [keyword, setKeyword] = useState('')
   const [category, setCategory] = useState('전체')
-  const [date, setDate] = useState(today)
+  const [date, setDate] = useState(DEFAULT_DATE)
 
   const [recentResults, setRecentResults] = useState([])
   const [recentLoading, setRecentLoading] = useState(false)
@@ -300,7 +301,7 @@ function SearchPage() {
             className="filter-date"
           />
           <span className="collected-count">
-            총 {totalCollected.toLocaleString()}개의 데이터가 수집되었습니다
+            총 {totalCollected.toLocaleString()}개의 데이터가 수집되었습니다 (최종 수집일자 {LAST_COLLECTED_DATE})
           </span>
         </div>
 
