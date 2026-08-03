@@ -16,8 +16,8 @@ const CATEGORY_COLORS = {
 
 const PAGE_SIZE = 10
 
-const DEFAULT_DATE = '2026-07-28'
-const LAST_COLLECTED_DATE = '2026-07-28'
+const DEFAULT_DATE = '2026-07-27'
+const LAST_COLLECTED_DATE = '2026-07-27'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
 
@@ -274,6 +274,9 @@ function SearchPage() {
 
           <Link to="/about" className="nav-link">
             프로젝트 소개
+          </Link>
+          <Link to="/" className="nav-link">
+            포트폴리오
           </Link>
         </div>
 

@@ -35,7 +35,7 @@ function AboutPage() {
             <span className="brand-name">뉴스</span>
           </a>
 
-          <Link to="/" className="nav-link nav-link--back">
+          <Link to="/news" className="nav-link nav-link--back">
             ← 검색으로 돌아가기
           </Link>
         </div>

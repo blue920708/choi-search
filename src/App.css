@@ -486,7 +486,7 @@
 }
 
 .pipeline-desc {
-  margin: 0;
+  margin: 0 0 12px;
   font-size: 14px;
   line-height: 1.6;
   color: #52565d;
@@ -547,4 +547,136 @@
   color: #33353a;
   background: #eef0f5;
   border-radius: 999px;
+}
+
+.portfolio-contact {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a6cf7;
+  text-decoration: none;
+}
+
+.portfolio-contact:hover {
+  text-decoration: underline;
+}
+
+.career-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.career-card {
+  background: #fff;
+  border: 1px solid #e5e6e9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.career-header {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  gap: 12px;
+}
+
+.career-period {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b6f76;
+  white-space: nowrap;
+}
+
+.career-body {
+  padding: 0 18px 18px;
+  border-top: 1px solid #e5e6e9;
+}
+
+.career-body .pipeline-desc {
+  padding-top: 16px;
+}
+
+.career-duties {
+  margin-bottom: 18px;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-card {
+  background: #f9fafb;
+  border: 1px solid #e5e6e9;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.project-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 6px;
+}
+
+.project-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #14192b;
+  margin: 0;
+}
+
+.project-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b6f76;
+}
+
+.project-overview {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #52565d;
+}
+
+.project-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.project-task-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #22242a;
+}
+
+.project-achievements {
+  margin-bottom: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e5e6e9;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e6e9;
+}
+
+.nav-link--project {
+  color: #4a6cf7;
+  font-size: 13px;
+}
+
+.nav-link--project:hover {
+  text-decoration: underline;
 }
